@@ -35,8 +35,8 @@
   }
 
   function formatMoney(num) {
-    var n = Number(num) || 0;
-    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    var n = Math.round(Number(num) || 0);
+    return "\u20B9" + n.toLocaleString("en-IN");
   }
 
   /* -----------------------------------------------------------
@@ -659,8 +659,8 @@
       var mult = getTierMultiplier(tier);
       var perPerson = Math.round(dest.price * mult);
       var baseTotal = perPerson * count;
-      var transfers = $("#ts-addon-transfers").is(":checked") ? 45 * count : 0;
-      var photoGuide = $("#ts-addon-photo").is(":checked") ? 80 : 0;
+      var transfers = $("#ts-addon-transfers").is(":checked") ? 1800 * count : 0;
+      var photoGuide = $("#ts-addon-photo").is(":checked") ? 3500 : 0;
       var grandTotal = baseTotal + transfers + photoGuide;
 
       $("#ts-calc-base-label").text(formatMoney(perPerson) + " × " + count + (count === 1 ? " traveler" : " travelers"));
@@ -907,16 +907,16 @@
     }
     return [
       {
-        name: "Jacob Smith",
+        name: "Vikramaditya Das",
         avatar: "images/person_2.jpg",
         date: "October 16, 2026 at 10:15am",
-        message: "This breakdown saved me from overpacking for northern Italy. The tip on sticking to merino layers is spot on."
+        message: "This breakdown saved me from overpacking for Dzukou Valley. The tip on sticking to quick-dry layers for Naga hill mist is spot on."
       },
       {
-        name: "Hannah Takahashi",
+        name: "Ananya Sen",
         avatar: "images/person_4.jpg",
         date: "October 18, 2026 at 4:40pm",
-        message: "Booked our fall ridge trip after reading this — sunrise above the cloud inversion was unforgettable."
+        message: "Booked our autumn Northeast route after reading this — sunrise above the cloud inversion was unforgettable."
       }
     ];
   }
@@ -1055,7 +1055,7 @@
     var params = getParams();
     var $tripSelect = $("#contact-trip-select");
     if ($tripSelect.length) {
-      var opts = '<option value="">General Inquiry / Custom Multi-Stop Trip</option>';
+      var opts = '<option value="">General Inquiry / Custom Northeast India Trip</option>';
       DATA.destinations.forEach(function (d) {
         opts += '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(d.title) + " (" + escapeHtml(d.durationLabel) + " — " + formatMoney(d.price) + ")</option>";
       });
