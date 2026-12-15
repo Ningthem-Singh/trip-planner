@@ -715,19 +715,19 @@ window.TRIP_DATA = (function () {
     {
       name: "Meera Nair",
       trip: "Tawang & Sela Pass Himalayan Bike Expedition",
-      image: "images/person_2.jpg",
+      image: "images/person_3.jpg",
       quote: "Riding a Himalayan over Sela Pass with a backup mechanic van and ILPs sorted in advance made it the ride of a lifetime."
     },
     {
       name: "Rohan Borah",
       trip: "Brahmaputra & Majuli River Island Cruise",
-      image: "images/person_4.jpg",
+      image: "images/person_2.jpg",
       quote: "Cycling Majuli's quiet wetlands and seeing one-horned rhinos at dawn in Kaziranga felt effortless from start to finish."
     },
     {
       name: "Ananya Sen",
       trip: "Meghalaya Living Root & Mist Trail",
-      image: "images/person_3.jpg",
+      image: "images/person_4.jpg",
       quote: "From Nongriat's misty steps to clear INR pricing with zero hidden fees, saving trips to My Plan and booking took just minutes."
     }
   ];

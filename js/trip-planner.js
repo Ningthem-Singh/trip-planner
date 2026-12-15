@@ -938,7 +938,7 @@
     return [
       {
         name: "Vikramaditya Das",
-        avatar: "images/person_2.jpg",
+        avatar: "images/person_1.jpg",
         date: "October 16, 2026 at 10:15am",
         message: "This breakdown saved me from overpacking for Dzukou Valley. The tip on sticking to quick-dry layers for Naga hill mist is spot on."
       },
@@ -1020,6 +1020,12 @@
       window.location.href = "blog.html" + (q ? "?q=" + encodeURIComponent(q) : "");
     });
 
+    function getInitials(name) {
+      var parts = (name || "T").trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+      return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+
     // Comments
     function renderComments() {
       var comments = loadCommentsForPost(post.id);
@@ -1027,9 +1033,12 @@
       $("#sp-comments-list").html(
         comments
           .map(function (c) {
+            var avatarHtml = c.avatar
+              ? '<img src="' + escapeHtml(c.avatar) + '" alt="' + escapeHtml(c.name) + '">'
+              : '<span class="tp-comment-initials" aria-hidden="true">' + escapeHtml(getInitials(c.name)) + "</span>";
             return (
               '<li class="comment">' +
-                '<div class="vcard bio"><img src="' + escapeHtml(c.avatar || "images/person_1.jpg") + '" alt="' + escapeHtml(c.name) + '"></div>' +
+                '<div class="vcard bio">' + avatarHtml + "</div>" +
                 '<div class="comment-body">' +
                   "<h3>" + escapeHtml(c.name) + "</h3>" +
                   '<div class="meta">' + escapeHtml(c.date) + "</div>" +
@@ -1062,7 +1071,7 @@
       var comments = loadCommentsForPost(post.id);
       comments.push({
         name: name,
-        avatar: "images/person_1.jpg",
+        avatar: "",
         date: "Just now",
         message: message
       });

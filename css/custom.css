@@ -579,6 +579,35 @@ body {
   color: #ffffff;
 }
 
+/* Blog Author & Comment Avatars */
+.comment-list li .vcard img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+}
+
+.tp-comment-initials {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--tp-primary);
+  color: var(--tp-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sp-author-img {
+  width: 110px !important;
+  height: 110px !important;
+  object-fit: cover;
+  object-position: top center;
+}
+
 /* Single Destination Page */
 .tp-breadcrumb-bar {
   background: var(--tp-bg-soft);
