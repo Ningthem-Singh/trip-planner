@@ -1,6 +1,6 @@
 /**
  * Central travel catalog, blog stories, and testimonial data for Northeast India Trips Planner.
- * Prices are in Indian Rupees (INR). Image assets match the local images/ directory.
+ * Includes curated treks, overland loops, river cruises, and motorcycle expeditions in INR.
  */
 window.TRIP_DATA = (function () {
   var destinations = [
@@ -18,8 +18,8 @@ window.TRIP_DATA = (function () {
       rating: 4.9,
       reviews: 142,
       bestSeason: "October – April",
-      image: "images/img_1.jpg",
-      gallery: ["images/img_1.jpg", "images/img_6.jpg", "images/hero_1.jpg"],
+      image: "images/meghalaya-root-bridge.jpg",
+      gallery: ["images/meghalaya-root-bridge.jpg", "images/bike-meghalaya.jpg", "images/dzukou-valley.jpg"],
       shortDesc: "Descend through emerald Khasi Hills rainforests to century-old living root bridges, turquoise plunge pools, and cloud-wrapped canyons.",
       description: [
         "Step into the lush cloud forests of Meghalaya's East Khasi Hills. Guided by local Khasi trail hosts, you will walk moss-lined stone stairways down into Nongriat valley to cross the iconic double-decker living root bridge woven over generations.",
@@ -74,8 +74,8 @@ window.TRIP_DATA = (function () {
       rating: 4.9,
       reviews: 218,
       bestSeason: "June – September & Nov – Feb",
-      image: "images/img_2.jpg",
-      gallery: ["images/img_2.jpg", "images/img_6.jpg", "images/insta_1.jpg"],
+      image: "images/dzukou-valley.jpg",
+      gallery: ["images/dzukou-valley.jpg", "images/ziro-valley.jpg", "images/loktak-manipur.jpg"],
       shortDesc: "Cross rolling emerald bamboo ridges, windswept alpine meadows, and historic Angami Naga villages in Nagaland's famed high valley.",
       description: [
         "Straddling the Nagaland–Manipur border at 2,450 meters, Dzukou Valley feels like an untouched Himalayan amphitheater carpeted in dwarf bamboo and seasonal Dzukou lilies.",
@@ -127,63 +127,84 @@ window.TRIP_DATA = (function () {
       ]
     },
     {
-      id: "loktak-emerald-crest",
-      title: "Shirui Lily & Emerald Ridge Sunrise",
-      location: "Ukhrul & Loktak, Manipur",
-      region: "Manipur",
-      category: "Scenic Trails",
-      price: 9800,
-      durationDays: 3,
-      durationLabel: "3 Days / 2 Nights",
-      difficulty: "Moderate",
-      groupSize: "Max 8 Travelers",
-      rating: 4.8,
-      reviews: 94,
-      bestSeason: "April – June & Oct – Feb",
-      image: "images/img_3.jpg",
-      gallery: ["images/img_3.jpg", "images/img_5.jpg", "images/insta_3.jpg"],
-      shortDesc: "Hike Manipur's velvet Shirui Kashong ridgelines at dawn and glide across Loktak Lake's floating phumdi islands.",
+      id: "tawang-sela-bike-expedition",
+      title: "Tawang & Sela Pass Himalayan Bike Expedition",
+      location: "Guwahati – Dirang – Tawang – Bumla, Arunachal",
+      region: "Arunachal Pradesh",
+      category: "Bike Expeditions",
+      price: 32500,
+      durationDays: 7,
+      durationLabel: "7 Days / 6 Nights",
+      difficulty: "Challenging",
+      groupSize: "Max 10 Riders",
+      rating: 5.0,
+      reviews: 184,
+      bestSeason: "March – June & Oct – Nov",
+      image: "images/bike-tawang.jpg",
+      gallery: ["images/bike-tawang.jpg", "images/tawang-sela.jpg", "images/bike-ziro-assam.jpg"],
+      shortDesc: "Throttle a Royal Enfield Himalayan across 13,700-ft Sela Pass, prayer-flag switchbacks, glacial lakes, and Bumla high-altitude borders.",
       description: [
-        "Discover Manipur's dramatic contrast of misty Tangkhul hilltops and serene freshwater horizons. Ascend Shirui Kashong Peak before sunrise as golden light breaks over endless emerald mountain folds.",
-        "Combine ridge trekking with a tranquil stay beside Loktak Lake—home to the world's only floating national park, Keibul Lamjao, and vibrant Meitei lakeside hospitality."
+        "Built for riders craving crisp Eastern Himalayan tarmac and gravel switchbacks, this 7-day guided motorcycle expedition takes you from Guwahati's river plains up through Dirang's pine valleys to Tawang at 10,000 feet.",
+        "Every ride includes a dedicated sweep mechanic vehicle carrying luggage and spares, Royal Enfield Himalayan 450/411 motorcycles, Inner Line Permits, and warm Monpa lodge stays."
       ],
       highlights: [
-        "Guided dawn ascent up Shirui Kashong ridge in Ukhrul",
-        "Sunrise canoe ride past Loktak Lake's floating phumdis",
-        "Keibul Lamjao National Park Sangai deer lookout",
-        "Traditional Manipuri Eromba & black-rice tasting meal"
+        "Royal Enfield Himalayan 450/411 motorcycle with aluminum panniers & fuel included",
+        "High-altitude ride across Sela Pass (13,700 ft) & glacial Sangestar Tso",
+        "Dedicated backup SUV with sweep mechanic, spare parts & luggage transfer",
+        "Guided monastery visit & hot-stone bath recovery in Dirang"
       ],
       itinerary: [
         {
           day: "Day 1",
-          title: "Imphal to Ukhrul Hill Country",
-          details: "Scenic drive from Imphal Airport through winding mountain valleys to Ukhrul, evening stroll and Tangkhul dinner."
+          title: "Guwahati Briefing & Ride to Nameri / Bhalukpong",
+          details: "Rider check-in, motorcycle allocation, safety briefing, and a smooth 220 km warm-up ride through Assam tea gardens to the Arunachal foothills."
         },
         {
           day: "Day 2",
-          title: "Shirui Kashong Sunrise & Transfer to Loktak",
-          details: "4:45 AM guided ridge walk for sweeping sunrise views across eastern Manipur, followed by drive down to Loktak lakeside cottages."
+          title: "Bhalukpong to Sangti Valley (Dirang)",
+          details: "Climb sweeping mountain hairpins past Bomdila waterfalls into peaceful Sangti Valley for acclimatization."
         },
         {
           day: "Day 3",
-          title: "Loktak Floating Lake & Imphal Departure",
-          details: "Morning wooden boat glide across Loktak, visit to Ima Keithel women's market in Imphal, and airport drop by 3:00 PM."
+          title: "Conquer Sela Pass to Tawang",
+          details: "Ride past fluttering prayer flags and frozen Sela Lake at 13,700 ft, descending through Jaswant Garh to Tawang."
+        },
+        {
+          day: "Day 4",
+          title: "Sangestar Lake & Bumla Corridor Loop",
+          details: "Exhilarating high-altitude riding around turquoise glacial lakes and granite ridges flanking the eastern frontier."
+        },
+        {
+          day: "Day 5",
+          title: "Tawang Monastery & Ride to Bomdila",
+          details: "Sunrise monastery visit followed by a thrilling afternoon ride past Nuranang Falls back toward Bomdila ridge."
+        },
+        {
+          day: "Day 6",
+          title: "Bomdila to Kaziranga Foothills",
+          details: "Descend misty cloud forests back into Assam's Brahmaputra plains for a celebratory rider bonfire."
+        },
+        {
+          day: "Day 7",
+          title: "Return Ride to Guwahati",
+          details: "Relaxed morning highway cruise back to Guwahati base by 2:00 PM for bike handover and evening departures."
         }
       ],
       included: [
-        "2 nights (Ukhrul hill lodge + Loktak lakeside cottage)",
-        "Local mountain & boat guides, park entry fees",
-        "Private SUV transport from Imphal, breakfasts & lunches"
+        "Royal Enfield Himalayan motorcycle + fuel for entire route",
+        "Backup 4x4 sweep SUV, certified mechanic & medical oxygen kit",
+        "6 nights rider lodges/homestays, breakfast & dinner daily",
+        "Arunachal ILP permits, riding jacket & knee-guard rental option"
       ],
       bring: [
-        "High-traction trail shoes",
-        "Light windbreaker, binoculars & sun hat",
-        "Camera with wrist strap"
+        "Valid motorcycle driving license & government photo ID",
+        "DOT/ECE certified full-face helmet & waterproof riding gloves",
+        "Thermal base layers & ankle-high riding boots"
       ]
     },
     {
       id: "tawang-bumla-overland",
-      title: "Tawang & Sela Pass Overland Loop",
+      title: "Tawang & Sela Pass Overland SUV Loop",
       location: "Bomdila, Dirang & Tawang, Arunachal Pradesh",
       region: "Arunachal Pradesh",
       category: "Road Trip",
@@ -195,9 +216,9 @@ window.TRIP_DATA = (function () {
       rating: 4.9,
       reviews: 197,
       bestSeason: "March – June & Oct – Dec",
-      image: "images/img_4.jpg",
-      gallery: ["images/img_4.jpg", "images/img_6.jpg", "images/hero_1.jpg"],
-      shortDesc: "Cross the 13,700-foot Sela Pass along dramatic eastern Himalayan highways to ancient Tawang Monastery and glacial alpine lakes.",
+      image: "images/tawang-sela.jpg",
+      gallery: ["images/tawang-sela.jpg", "images/bike-tawang.jpg", "images/ziro-valley.jpg"],
+      shortDesc: "Cross the 13,700-foot Sela Pass in a private 4x4 SUV past turquoise glacial lakes, ancient Tawang Monastery, and Monpa villages.",
       description: [
         "Built for unhurried Himalayan road-trippers, this 6-day overland loop climbs from Assam's plains through Dirang's apple orchards and dramatic Sela Pass prayer flags all the way to Tawang.",
         "Travel comfortably in a high-clearance expedition SUV with an experienced mountain driver, stopping at hidden Monpa stone villages, turquoise high-altitude lakes, and 400-year-old monasteries."
@@ -253,6 +274,72 @@ window.TRIP_DATA = (function () {
       ]
     },
     {
+      id: "meghalaya-canyons-bike-loop",
+      title: "Meghalaya Misty Canyons Bike Loop",
+      location: "Guwahati – Shillong – Sohra – Dawki, Meghalaya",
+      region: "Meghalaya",
+      category: "Bike Expeditions",
+      price: 21800,
+      durationDays: 5,
+      durationLabel: "5 Days / 4 Nights",
+      difficulty: "Moderate",
+      groupSize: "Max 10 Riders",
+      rating: 4.9,
+      reviews: 135,
+      bestSeason: "October – May",
+      image: "images/bike-meghalaya.jpg",
+      gallery: ["images/bike-meghalaya.jpg", "images/meghalaya-root-bridge.jpg", "images/bike-ziro-assam.jpg"],
+      shortDesc: "Carve cloud-kissed cliffside twisties past roaring Nohkalikai Falls, emerald Laitlum ridges, and crystal Dawki river crossings.",
+      description: [
+        "Meghalaya's rolling Khasi and Jaintia hill roads offer some of India's cleanest tarmac curves framed by canyon waterfalls and drifting mountain mist.",
+        "Ride from pine-scented Shillong plateaus down to Cherrapunji's dramatic escarpments, camp beside Shnongpdeng's transparent river, and discover hidden caves in Jaintia Hills."
+      ],
+      highlights: [
+        "Curated 550 km hill-curve route with scenic waterfall & canyon pullouts",
+        "Royal Enfield Himalayan / Scram motorcycle + fuel & support vehicle",
+        "Riverside camping & cliff jumping at Shnongpdeng (Dawki)",
+        "Sunset ride to Laitlum Grand Canyon & Krang Suri blue falls"
+      ],
+      itinerary: [
+        {
+          day: "Day 1",
+          title: "Guwahati to Shillong & Laitlum Canyon",
+          details: "Pick up motorcycles in Guwahati, ride along Umiam Lake pine bends, and catch sunset over Laitlum Grand Canyon."
+        },
+        {
+          day: "Day 2",
+          title: "Shillong to Sohra (Cherrapunji) Cliffside",
+          details: "Carve dramatic plateau roads past Nohkalikai Falls, Wei Sawdong tiers, and limestone Mawsmai caves."
+        },
+        {
+          day: "Day 3",
+          title: "Sohra to Dawki & Shnongpdeng River Camp",
+          details: "Descend scenic switchbacks bordering Bangladesh plains to pitch tents beside emerald Umngot waters."
+        },
+        {
+          day: "Day 4",
+          title: "Krang Suri Falls & Jaintia Hills",
+          details: "Ride across turquoise Krang Suri waterfall country and quiet pine meadows back toward Shillong."
+        },
+        {
+          day: "Day 5",
+          title: "Morning Pine Cruise to Guwahati",
+          details: "Crisp morning ride down NH6 curves back to Guwahati base by 1:00 PM."
+        }
+      ],
+      included: [
+        "Motorcycle rental + fuel for 550 km circuit",
+        "Backup luggage/mechanic van & ride captain",
+        "4 nights (3 boutique stays + 1 Shnongpdeng riverside camp)",
+        "Daily breakfast & welcome Khasi dinner"
+      ],
+      bring: [
+        "Valid two-wheeler license & photo ID",
+        "Rain-resistant riding shell & waterproof gloves",
+        "Action camera mount & dry pouch"
+      ]
+    },
+    {
       id: "majuli-brahmaputra-voyage",
       title: "Brahmaputra & Majuli River Island Cruise",
       location: "Jorhat, Majuli & Kaziranga, Assam",
@@ -266,8 +353,8 @@ window.TRIP_DATA = (function () {
       rating: 4.8,
       reviews: 163,
       bestSeason: "November – April",
-      image: "images/img_5.jpg",
-      gallery: ["images/img_5.jpg", "images/img_3.jpg", "images/insta_5.jpg"],
+      image: "images/majuli-brahmaputra.jpg",
+      gallery: ["images/majuli-brahmaputra.jpg", "images/loktak-manipur.jpg", "images/bike-ziro-assam.jpg"],
       shortDesc: "Cross the mighty Brahmaputra to Majuli—the world's largest river island—and spot one-horned rhinos across Kaziranga's wetlands.",
       description: [
         "Drift across the wide golden waters of the Brahmaputra by ferry to Majuli, a serene cultural island dotted with centuries-old Vaishnavite Satras, bamboo stilt homes, and mask-making artisans.",
@@ -314,9 +401,64 @@ window.TRIP_DATA = (function () {
       ]
     },
     {
+      id: "loktak-emerald-crest",
+      title: "Loktak Lake & Shirui Ridge Sunrise",
+      location: "Ukhrul & Loktak, Manipur",
+      region: "Manipur",
+      category: "Scenic Trails",
+      price: 9800,
+      durationDays: 3,
+      durationLabel: "3 Days / 2 Nights",
+      difficulty: "Moderate",
+      groupSize: "Max 8 Travelers",
+      rating: 4.8,
+      reviews: 94,
+      bestSeason: "April – June & Oct – Feb",
+      image: "images/loktak-manipur.jpg",
+      gallery: ["images/loktak-manipur.jpg", "images/dzukou-valley.jpg", "images/majuli-brahmaputra.jpg"],
+      shortDesc: "Glide past Loktak Lake's floating phumdi islands at sunrise and hike Manipur's velvet Shirui Kashong ridgelines.",
+      description: [
+        "Discover Manipur's dramatic contrast of misty Tangkhul hilltops and serene freshwater horizons. Glide across Loktak Lake—home to the world's only floating national park, Keibul Lamjao—at first light.",
+        "Continue into Ukhrul's mountain country to hike Shirui Kashong Peak as golden sunrise breaks over endless emerald mountain folds."
+      ],
+      highlights: [
+        "Sunrise canoe ride past Loktak Lake's floating phumdi rings",
+        "Guided dawn ascent up Shirui Kashong ridge in Ukhrul",
+        "Keibul Lamjao National Park Sangai deer lookout",
+        "Traditional Manipuri Eromba & black-rice tasting meal"
+      ],
+      itinerary: [
+        {
+          day: "Day 1",
+          title: "Imphal to Loktak Floating Lake",
+          details: "Airport pick-up and drive to Sendra Island overlooking Loktak's floating villages, sunset wooden canoe excursion, and lakeside cottage stay."
+        },
+        {
+          day: "Day 2",
+          title: "Keibul Lamjao & Ukhrul Hill Country",
+          details: "Dawn Sangai deer sighting in Keibul Lamjao National Park followed by a scenic mountain drive to Ukhrul."
+        },
+        {
+          day: "Day 3",
+          title: "Shirui Kashong Sunrise & Imphal Departure",
+          details: "Early morning ridge walk for sweeping sunrise views across eastern Manipur, Ima Keithel market visit, and Imphal drop-off."
+        }
+      ],
+      included: [
+        "2 nights (Loktak lakeside cottage + Ukhrul hill lodge)",
+        "Local mountain & boat guides, park entry fees",
+        "Private SUV transport from Imphal, breakfasts & lunches"
+      ],
+      bring: [
+        "High-traction trail shoes",
+        "Light windbreaker, binoculars & sun hat",
+        "Camera with wrist strap"
+      ]
+    },
+    {
       id: "ziro-pine-granite-valley",
-      title: "Ziro Valley & Mechuka Pine Canyon",
-      location: "Ziro & Shi Yomi, Arunachal Pradesh",
+      title: "Ziro Valley & Apatani Pine Terraces",
+      location: "Ziro & Talley Valley, Arunachal Pradesh",
       region: "Arunachal Pradesh",
       category: "Alpine & Peaks",
       price: 19600,
@@ -327,12 +469,12 @@ window.TRIP_DATA = (function () {
       rating: 4.9,
       reviews: 176,
       bestSeason: "March – October",
-      image: "images/img_6.jpg",
-      gallery: ["images/img_6.jpg", "images/img_1.jpg", "images/hero_1.jpg"],
-      shortDesc: "Walk misty blue-pine ridges, Apatani terraced rice paddies, and dramatic river canyons in Arunachal's quietest highland valley.",
+      image: "images/ziro-valley.jpg",
+      gallery: ["images/ziro-valley.jpg", "images/bike-ziro-assam.jpg", "images/tawang-sela.jpg"],
+      shortDesc: "Walk misty blue-pine ridges, Apatani terraced rice paddies, and quiet bamboo trails in Arunachal's highland valley.",
       description: [
-        "Tucked into the Eastern Himalayas far from mass tourism, Ziro Valley pairs UNESCO-nominated Apatani wet-rice terraces with sweeping pine hills and mist-draped granite canyons.",
-        "Walk peaceful village trails alongside local Apatani hosts, hike up to Talley Valley Wildlife Sanctuary ridges, and camp beside sparkling mountain streams."
+        "Tucked into the Eastern Himalayas far from mass tourism, Ziro Valley pairs UNESCO-nominated Apatani wet-rice terraces with sweeping pine hills and mist-draped ridges.",
+        "Walk peaceful village trails alongside local Apatani hosts, hike up to Talley Valley Wildlife Sanctuary ridges, and unwind in warm timber valley homes."
       ],
       highlights: [
         "Guided village walk through Hong & Hari Apatani settlements",
@@ -372,6 +514,77 @@ window.TRIP_DATA = (function () {
         "Light rain shell for highland mist",
         "Headlamp & reusable water bottle"
       ]
+    },
+    {
+      id: "assam-ziro-dual-sport-bike",
+      title: "Upper Assam Tea & Ziro Valley Bike Expedition",
+      location: "Guwahati – Kaziranga – Majuli – Ziro, Assam & Arunachal",
+      region: "Assam & Arunachal",
+      category: "Bike Expeditions",
+      price: 28900,
+      durationDays: 6,
+      durationLabel: "6 Days / 5 Nights",
+      difficulty: "Moderate",
+      groupSize: "Max 10 Riders",
+      rating: 4.9,
+      reviews: 112,
+      bestSeason: "October – April",
+      image: "images/bike-ziro-assam.jpg",
+      gallery: ["images/bike-ziro-assam.jpg", "images/ziro-valley.jpg", "images/majuli-brahmaputra.jpg"],
+      shortDesc: "Ride emerald Upper Assam tea estates, cross the Brahmaputra with your motorcycle by ferry to Majuli, and climb into Ziro's pine valley.",
+      description: [
+        "Combine Assam's lush tea-garden corridors and river-island ferries with Arunachal's quiet blue-pine hill roads on one unforgettable dual-sport motorcycle circuit.",
+        "Roll onto the Nimati Ghat wooden ferry with your bike to explore Majuli Island before climbing scenic Subansiri switchbacks up to Ziro's terraced plateau."
+      ],
+      highlights: [
+        "Ferry crossing across the Brahmaputra with motorcycles onboard to Majuli",
+        "Sweeping hill climb through Subansiri forests into Ziro Valley",
+        "Royal Enfield Himalayan / Scram 411 + fuel & sweep mechanic SUV",
+        "Evening tea-bungalow & Apatani heritage homestay experiences"
+      ],
+      itinerary: [
+        {
+          day: "Day 1",
+          title: "Guwahati to Kaziranga Tea Corridor",
+          details: "Motorcycle allocation and 210 km ride east through Kaziranga's lush forest fringe."
+        },
+        {
+          day: "Day 2",
+          title: "Jorhat Tea Estates & Ferry to Majuli",
+          details: "Ride past heritage Assam tea gardens to Nimati Ghat and load bikes onto the ferry for Majuli Island."
+        },
+        {
+          day: "Day 3",
+          title: "Majuli to Ziro Valley Pine Climb",
+          details: "Cross Subansiri river valley and climb 120 km of winding pine switchbacks into cool Ziro plateau."
+        },
+        {
+          day: "Day 4",
+          title: "Ziro Terraces & Kile Pakho Loop",
+          details: "Explore Apatani villages and ride forest trails up to Kile Pakho ridge overlooking snow peaks."
+        },
+        {
+          day: "Day 5",
+          title: "Ziro to Tezpur Riverbank",
+          details: "Scenic descent via Potin and Itanagar hills back to historic Tezpur beside the Brahmaputra."
+        },
+        {
+          day: "Day 6",
+          title: "Tezpur to Guwahati Return",
+          details: "Smooth morning ride back to Guwahati base by 2:00 PM."
+        }
+      ],
+      included: [
+        "Motorcycle + fuel, ILP permits & Majuli bike ferry fees",
+        "Support vehicle with luggage transport & road captain",
+        "5 nights heritage stays, bamboo cottages & Ziro lodges",
+        "Daily breakfast & dinner"
+      ],
+      bring: [
+        "Valid motorcycle license & government photo ID",
+        "Helmet, riding gloves & protective jacket",
+        "Rain liner & sunglasses"
+      ]
     }
   ];
 
@@ -385,7 +598,7 @@ window.TRIP_DATA = (function () {
       authorImg: "images/person_2.jpg",
       readTime: "5 min read",
       category: "Packing & Gear",
-      image: "images/img_2.jpg",
+      image: "images/dzukou-valley.jpg",
       excerpt: "Every gram counts climbing Viswema's steep stairs to 2,450 meters. Here is our field-tested layering system for Nagaland's winds and mist.",
       lead: "Walking across Dzukou's bamboo ridgelines without an oversized pack turns a grueling climb into pure mountain joy. The secret isn't expensive gear — it's eliminating unnecessary duplicates.",
       paragraphs: [
@@ -396,23 +609,23 @@ window.TRIP_DATA = (function () {
       tags: ["#nagaland", "#dzukou", "#packing"]
     },
     {
-      id: "sunrise-on-manipur-emerald-ridges",
-      title: "Chasing First Light Along Manipur's Shirui Emerald Ridges",
-      date: "September 28, 2026",
-      author: "Karan Bordoloi",
-      authorRole: "River & Island Specialist",
-      authorImg: "images/person_1.jpg",
-      readTime: "4 min read",
-      category: "Trail Guides",
-      image: "images/img_3.jpg",
-      excerpt: "Why a 4:45 AM start in Ukhrul rewards you with empty volcanic crests, valley cloud inversions, and the rare Shirui lily.",
-      lead: "While Ukhrul sleeps, the Shirui Kashong ridgeline comes alive with cool eastern breezes and golden ribbons of dawn spilling across Manipur.",
+      id: "riding-sela-pass-motorcycle-guide",
+      title: "First-Timer's Field Guide to Riding Sela Pass on Two Wheels",
+      date: "October 02, 2026",
+      author: "Neha Baruah",
+      authorRole: "Overland Route Designer",
+      authorImg: "images/person_3.jpg",
+      readTime: "6 min read",
+      category: "Bike Expeditions",
+      image: "images/bike-tawang.jpg",
+      excerpt: "From black-ice timing at 13,700 feet to Dirang acclimatization and ILP checkpoints, here is everything riders need before Tawang.",
+      lead: "Pointing a Royal Enfield Himalayan up the prayer-flag switchbacks of Sela Pass is a rite of passage for Northeast India riders—provided you respect altitude and weather windows.",
       paragraphs: [
-        "Timing your summit climb for first light gives you cool climbing temperatures and directional sunlight that reveals every contour of the velvet hills.",
-        "In late May and June, the endemic Shirui lily blooms exclusively on these upper slopes — nowhere else on Earth.",
-        "Pair your ridge morning with an afternoon descent toward Loktak Lake for sunset tea overlooking floating phumdis."
+        "Always clear Dirang by 7:30 AM so you cross Sela Top before midday cloudbanks roll in and before afternoon winds freeze wet meltwater patches.",
+        "Layer with windproof textile armor over breathable thermals rather than bulky winter coats that restrict handlebar movement in tight hairpins.",
+        "Keep physical copies of your Arunachal Inner Line Permit and driving license in an easy-access tank-bag pocket for smooth checkpoint clearances."
       ],
-      tags: ["#manipur", "#ukhrul", "#sunrise"]
+      tags: ["#bikeexpedition", "#tawang", "#selapass"]
     },
     {
       id: "tawang-sela-pass-slow-overland",
@@ -423,7 +636,7 @@ window.TRIP_DATA = (function () {
       authorImg: "images/person_3.jpg",
       readTime: "6 min read",
       category: "Overland",
-      image: "images/img_4.jpg",
+      image: "images/tawang-sela.jpg",
       excerpt: "Giving yourself six unhurried days from Dirang to Tawang lets you acclimatize gently and discover quiet Monpa villages.",
       lead: "Many travelers race straight from Guwahati to Tawang in back-to-back 11-hour drives, arriving exhausted and under-acclimatized at 10,000 feet.",
       paragraphs: [
@@ -442,7 +655,7 @@ window.TRIP_DATA = (function () {
       authorImg: "images/person_1.jpg",
       readTime: "5 min read",
       category: "River & Culture",
-      image: "images/img_5.jpg",
+      image: "images/majuli-brahmaputra.jpg",
       excerpt: "Catching the morning ferry from Nimati Ghat opens up bamboo stilt villages, Satra monasteries, and unhurried island cycling.",
       lead: "Watching the sun burn off river fog as your boat glides toward Majuli's sandy banks is one of Northeast India's finest travel rituals.",
       paragraphs: [
@@ -461,7 +674,7 @@ window.TRIP_DATA = (function () {
       authorImg: "images/person_2.jpg",
       readTime: "4 min read",
       category: "Trail Guides",
-      image: "images/img_1.jpg",
+      image: "images/meghalaya-root-bridge.jpg",
       excerpt: "How Khasi communities coax aerial ficus roots into living suspension bridges — and the best hours to walk Nongriat in peace.",
       lead: "Deep below Sohra's misty cliffs, generations of Khasi builders have guided rubber fig roots across rushing jungle rivers to create bridges that grow stronger each decade.",
       paragraphs: [
@@ -473,19 +686,19 @@ window.TRIP_DATA = (function () {
     },
     {
       id: "ziro-valley-pine-photography",
-      title: "Framing Scale in Ziro & Arunachal: Notes for Mountain Photos",
+      title: "Framing Mist & Terraces in Ziro Valley & Loktak",
       date: "July 19, 2026",
-      author: "Neha Baruah",
-      authorRole: "Overland Route Designer",
-      authorImg: "images/person_3.jpg",
+      author: "Karan Bordoloi",
+      authorRole: "River & Island Specialist",
+      authorImg: "images/person_1.jpg",
       readTime: "5 min read",
       category: "Photography",
-      image: "images/img_6.jpg",
-      excerpt: "Morning valley fog and towering blue pines reward patience. Use human scale and warm layers to capture Northeast canyon depth.",
-      lead: "Steep Eastern Himalayan valleys can look flat in harsh midday glare, yet five minutes of drifting mist transforms them into layered ink paintings.",
+      image: "images/ziro-valley.jpg",
+      excerpt: "Morning valley fog and shimmering rice paddies reward patience. Capture authentic depth across Arunachal and Manipur.",
+      lead: "Steep Eastern Himalayan valleys can look flat in harsh midday glare, yet five minutes of drifting dawn mist transforms them into layered paintings.",
       paragraphs: [
-        "Place trail companions in the lower third wearing warm earth or amber jackets that contrast naturally against cool granite and emerald pines.",
-        "Shoot Kile Pakho and Talley Valley ridges right after dawn when low cloud ribbons weave between Apatani bamboo groves.",
+        "Arrive at Kile Pakho or Loktak's Sendra lookout 20 minutes before sunrise when woodsmoke rises softly over timber stilt homes.",
+        "Include bamboo fences, footpaths, or wooden canoes in the lower third to give immediate scale to distant pine hills.",
         "A weather-sealed 24–70mm lens handles both wide canyon panoramas and intimate village portraits without swapping glass in damp air."
       ],
       tags: ["#ziro", "#arunachal", "#photography"]
@@ -501,9 +714,9 @@ window.TRIP_DATA = (function () {
     },
     {
       name: "Meera Nair",
-      trip: "Tawang & Sela Pass Overland Loop",
+      trip: "Tawang & Sela Pass Himalayan Bike Expedition",
       image: "images/person_2.jpg",
-      quote: "ILP permits, Dirang acclimatization, and cozy Monpa homestays were handled seamlessly. Best Himalayan road trip we have ever taken."
+      quote: "Riding a Himalayan over Sela Pass with a backup mechanic van and ILPs sorted in advance made it the ride of a lifetime."
     },
     {
       name: "Rohan Borah",

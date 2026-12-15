@@ -92,10 +92,10 @@
             <div class="col-md-7 col-lg-6" data-aos="fade-right">
               <span class="d-inline-block text-uppercase font-weight-bold mb-2" style="color: #efba6c; letter-spacing: 0.16em; font-size: 0.8rem;">Handcrafted Northeast India Journeys</span>
               <h1 class="mb-3 text-white">Explore the Untamed Northeast</h1>
-              <p class="mb-4">Discover Meghalaya's living root bridges, Nagaland's Dzukou Valley, Tawang's Himalayan passes, and Majuli's river islands with transparent INR pricing.</p>
+              <p class="mb-4">Discover Meghalaya's living root bridges, Nagaland's Dzukou Valley, Tawang's Sela Pass, and Himalayan bike expeditions with transparent INR pricing.</p>
               <div class="d-flex flex-wrap align-items-center" style="gap: 16px;">
                 <a href="trips.html" class="btn btn-primary text-white py-3 px-4">Explore Destinations</a>
-                <a href="#featured-destinations" class="btn btn-outline-white py-3 px-4 smoothscroll">Quick Browse</a>
+                <a href="trips.html?category=Bike%20Expeditions" class="btn btn-outline-white py-3 px-4">Bike Expeditions</a>
               </div>
             </div>
           </div>
@@ -112,6 +112,7 @@
               <label for="qf-category">Trip Style</label>
               <select id="qf-category" class="form-control">
                 <option value="all">All Adventures</option>
+                <option value="Bike Expeditions">Bike Expeditions</option>
                 <option value="Alpine &amp; Peaks">Alpine &amp; Peaks</option>
                 <option value="Forest &amp; Hiking">Forest &amp; Hiking</option>
                 <option value="Road Trip">Road Trip</option>
@@ -136,9 +137,9 @@
               <label for="qf-budget">Max Budget</label>
               <select id="qf-budget" class="form-control">
                 <option value="all">Any Budget</option>
-                <option value="12000">Up to ₹12,000</option>
-                <option value="20000">Up to ₹20,000</option>
-                <option value="30000">Up to ₹30,000</option>
+                <option value="15000">Up to ₹15,000</option>
+                <option value="25000">Up to ₹25,000</option>
+                <option value="35000">Up to ₹35,000</option>
               </select>
             </div>
             <div class="col-lg-2 col-md-12">
@@ -182,6 +183,7 @@
             </div>
           </div>
         </div>
+        <div class="tp-filter-pills justify-content-center mb-4" id="home-category-pills"></div>
         <div class="row" id="featured-trips-grid">
           <!-- Populated dynamically from js/trip-data.js -->
         </div>
@@ -287,8 +289,8 @@
                   <img src="images/person_2.jpg" alt="Meera Nair" class="img-fluid">
                 </div>
                 <div>
-                  <blockquote>&ldquo;ILP permits, Dirang acclimatization, and cozy Monpa homestays were handled seamlessly. Best Himalayan road trip we have ever taken.&rdquo;</blockquote>
-                  <p class="mb-0 font-weight-bold">&mdash; Meera Nair <span class="font-weight-normal text-muted d-block small">Tawang &amp; Sela Pass Overland Loop</span></p>
+                  <blockquote>&ldquo;Riding a Himalayan over Sela Pass with a backup mechanic van and ILPs sorted in advance made it the ride of a lifetime.&rdquo;</blockquote>
+                  <p class="mb-0 font-weight-bold">&mdash; Meera Nair <span class="font-weight-normal text-muted d-block small">Tawang &amp; Sela Pass Himalayan Bike Expedition</span></p>
                 </div>
               </div>
             </div>
@@ -366,22 +368,22 @@
             <h2 class="footer-heading mb-3">Instagram</h2>
             <div class="row">
               <div class="col-4 gal_col">
-                <a href="images/insta_1.jpg" data-fancybox="footer-insta" data-caption="Alpine morning trail"><img src="images/insta_1.jpg" alt="Alpine morning trail" class="img-fluid"></a>
+                <a href="images/dzukou-valley.jpg" data-fancybox="footer-insta" data-caption="Dzukou Valley, Nagaland"><img src="images/dzukou-valley.jpg" alt="Dzukou Valley, Nagaland" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="images/insta_2.jpg" data-fancybox="footer-insta" data-caption="Coastal cliffside lookout"><img src="images/insta_2.jpg" alt="Coastal cliffside lookout" class="img-fluid"></a>
+                <a href="images/tawang-sela.jpg" data-fancybox="footer-insta" data-caption="Sela Pass &amp; Tawang, Arunachal"><img src="images/tawang-sela.jpg" alt="Sela Pass &amp; Tawang, Arunachal" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="images/insta_3.jpg" data-fancybox="footer-insta" data-caption="Ridge sunrise hike"><img src="images/insta_3.jpg" alt="Ridge sunrise hike" class="img-fluid"></a>
+                <a href="images/meghalaya-root-bridge.jpg" data-fancybox="footer-insta" data-caption="Nongriat Living Root Bridge, Meghalaya"><img src="images/meghalaya-root-bridge.jpg" alt="Nongriat Living Root Bridge, Meghalaya" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="images/insta_4.jpg" data-fancybox="footer-insta" data-caption="Canyon sunset camp"><img src="images/insta_4.jpg" alt="Canyon sunset camp" class="img-fluid"></a>
+                <a href="images/bike-tawang.jpg" data-fancybox="footer-insta" data-caption="Tawang Bike Expedition"><img src="images/bike-tawang.jpg" alt="Tawang Bike Expedition" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="images/insta_5.jpg" data-fancybox="footer-insta" data-caption="Andaman turquoise cove"><img src="images/insta_5.jpg" alt="Andaman turquoise cove" class="img-fluid"></a>
+                <a href="images/majuli-brahmaputra.jpg" data-fancybox="footer-insta" data-caption="Majuli Island, Brahmaputra"><img src="images/majuli-brahmaputra.jpg" alt="Majuli Island, Brahmaputra" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="images/insta_6.jpg" data-fancybox="footer-insta" data-caption="Forest mist canopy"><img src="images/insta_6.jpg" alt="Forest mist canopy" class="img-fluid"></a>
+                <a href="images/ziro-valley.jpg" data-fancybox="footer-insta" data-caption="Ziro Valley Terraces, Arunachal"><img src="images/ziro-valley.jpg" alt="Ziro Valley Terraces, Arunachal" class="img-fluid"></a>
               </div>
             </div>
           </div>

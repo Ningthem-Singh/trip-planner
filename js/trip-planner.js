@@ -334,17 +334,45 @@
    * --------------------------------------------------------- */
   function initHomePage() {
     var $featured = $("#featured-trips-grid");
+    var $homePills = $("#home-category-pills");
     if ($featured.length && DATA.destinations.length) {
-      $featured.html(
-        DATA.destinations
-          .map(function (d) {
-            return buildDestinationCardHtml(d);
-          })
-          .join("")
-      );
-      if (window.AOS && typeof window.AOS.refreshHard === "function") {
-        window.AOS.refreshHard();
+      var renderHomeGrid = function (category) {
+        var list = DATA.destinations.filter(function (d) {
+          return !category || category === "all" || d.category === category;
+        });
+        $featured.html(
+          list
+            .map(function (d) {
+              return buildDestinationCardHtml(d);
+            })
+            .join("")
+        );
+        if (window.AOS && typeof window.AOS.refreshHard === "function") {
+          window.AOS.refreshHard();
+        }
+      };
+
+      if ($homePills.length) {
+        var cats = ["all"];
+        DATA.destinations.forEach(function (d) {
+          if (cats.indexOf(d.category) === -1) cats.push(d.category);
+        });
+        $homePills.html(
+          cats
+            .map(function (cat, idx) {
+              var label = cat === "all" ? "All Trips (" + DATA.destinations.length + ")" : cat;
+              return '<button type="button" class="tp-filter-pill' + (idx === 0 ? " active" : "") + '" data-category="' + escapeHtml(cat) + '">' + escapeHtml(label) + "</button>";
+            })
+            .join("")
+        );
+        $homePills.on("click", ".tp-filter-pill", function () {
+          $homePills.find(".tp-filter-pill").removeClass("active");
+          $(this).addClass("active");
+          renderHomeGrid($(this).data("category"));
+        });
       }
+
+      renderHomeGrid("all");
     }
 
     // Quick Trip Finder Form
