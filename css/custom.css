@@ -11,6 +11,36 @@
   --tp-bg-soft: #f8f7f4;
   --tp-border: #e5e7eb;
   --tp-radius: 10px;
+  --bs-primary: #efba6c;
+  --bs-primary-rgb: 239, 186, 108;
+  --bs-link-color: #efba6c;
+  --bs-link-hover-color: #d99d45;
+  --bs-body-font-family: "Work Sans", sans-serif;
+  --bs-body-color: #364d59;
+}
+
+/* Bootstrap 5 theme overrides */
+a {
+  text-decoration: none;
+}
+
+.btn-primary {
+  --bs-btn-bg: #efba6c;
+  --bs-btn-border-color: #efba6c;
+  --bs-btn-hover-bg: #d99d45;
+  --bs-btn-hover-border-color: #d99d45;
+  --bs-btn-active-bg: #c98c35;
+  --bs-btn-active-border-color: #c98c35;
+  --bs-btn-disabled-bg: #efba6c;
+  --bs-btn-disabled-border-color: #efba6c;
+}
+
+.bg-primary {
+  background-color: #efba6c !important;
+}
+
+.text-primary {
+  color: #efba6c !important;
 }
 
 /* Prevent horizontal overflow and ensure clean typography */
@@ -182,7 +212,8 @@ body {
   display: block;
 }
 
-.tp-quick-finder .form-control {
+.tp-quick-finder .form-control,
+.tp-quick-finder .form-select {
   height: 46px !important;
   border-radius: 8px;
   border: 1px solid var(--tp-border);
@@ -335,7 +366,8 @@ body {
   margin-bottom: 2.25rem;
 }
 
-.tp-filter-toolbar .form-control {
+.tp-filter-toolbar .form-control,
+.tp-filter-toolbar .form-select {
   height: 44px !important;
   border-radius: 8px;
   font-size: 0.92rem;
@@ -390,8 +422,9 @@ body {
 
 .person-29191 img {
   width: 100%;
-  height: 300px;
+  height: 320px;
   object-fit: cover;
+  object-position: top center;
 }
 
 .testimonial-39191 {
@@ -414,14 +447,34 @@ body {
   right: -10px !important;
 }
 
+.testimonial-39191 > div:first-child {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+}
+
 .testimonial-39191 img {
   width: 64px !important;
   height: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
   object-fit: cover;
+  object-position: top center;
   border-radius: 50%;
-  flex-shrink: 0;
+  display: block;
   border: 3px solid #ffffff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.slide-one-item .owl-nav .owl-prev,
+.slide-one-item .owl-nav .owl-next {
+  color: rgba(30, 41, 59, 0.45) !important;
+  transition: color 0.2s ease;
+}
+
+.slide-one-item .owl-nav .owl-prev:hover,
+.slide-one-item .owl-nav .owl-next:hover {
+  color: #1e293b !important;
 }
 
 .testimonial-39191 blockquote {
@@ -576,18 +629,19 @@ body {
   font-size: 0.96rem;
 }
 
-/* Itinerary Accordion */
+/* Itinerary Accordion — Smooth 60fps CSS Grid Transition */
 .tp-itinerary-item {
   border: 1px solid var(--tp-border);
   border-radius: 10px;
   margin-bottom: 0.75rem;
   overflow: hidden;
   background: #ffffff;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .tp-itinerary-item.open {
   border-color: var(--tp-primary);
+  box-shadow: 0 6px 18px rgba(239, 186, 108, 0.14);
 }
 
 .tp-itinerary-trigger {
@@ -599,10 +653,12 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--tp-ink);
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .tp-itinerary-trigger:hover {
@@ -610,14 +666,55 @@ body {
 }
 
 .tp-itinerary-chevron {
-  font-size: 1.25rem;
-  line-height: 1;
-  color: var(--tp-primary-dark);
-  font-weight: 700;
+  position: relative;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+}
+
+.tp-itinerary-chevron::before,
+.tp-itinerary-chevron::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tp-primary-dark);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.tp-itinerary-chevron::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.tp-itinerary-item.open .tp-itinerary-chevron::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
+
+.tp-itinerary-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.tp-itinerary-item.open .tp-itinerary-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.tp-itinerary-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .tp-itinerary-panel {
-  padding: 0 1.25rem 1.1rem;
+  padding: 0 1.25rem 1.15rem;
   color: #475569;
   font-size: 0.95rem;
   line-height: 1.65;
@@ -652,7 +749,8 @@ body {
   top: 96px;
 }
 
-.tp-booking-card .form-control {
+.tp-booking-card .form-control,
+.tp-booking-card .form-select {
   height: 46px !important;
   border-radius: 8px;
 }

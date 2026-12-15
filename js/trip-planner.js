@@ -177,14 +177,12 @@
           '<div class="modal-dialog modal-dialog-centered modal-lg" role="document">' +
             '<div class="modal-content border-0 shadow-lg">' +
               '<div class="modal-header border-bottom">' +
-                '<h5 class="modal-title font-weight-bold" id="tp-legal-title">Information</h5>' +
-                '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
-                  '<span aria-hidden="true">&times;</span>' +
-                '</button>' +
+                '<h5 class="modal-title fw-bold" id="tp-legal-title">Information</h5>' +
+                '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
               '</div>' +
               '<div class="modal-body p-4" id="tp-legal-body"></div>' +
               '<div class="modal-footer border-top">' +
-                '<button type="button" class="btn btn-primary text-white" data-dismiss="modal">Close</button>' +
+                '<button type="button" class="btn btn-primary text-white" data-bs-dismiss="modal">Close</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -261,8 +259,8 @@
         '<span class="text-muted">Estimated Plan Total</span>' +
         '<strong class="h5 mb-0 text-black">' + formatMoney(totalEstimate) + '</strong>' +
       '</div>' +
-      '<a href="contact.html?from=plan" class="btn btn-primary btn-block text-white py-3 mb-2">Request Custom Itinerary</a>' +
-      '<button type="button" class="btn btn-outline-secondary btn-sm btn-block js-clear-plan">Clear Saved Plan</button>'
+      '<a href="contact.html?from=plan" class="btn btn-primary w-100 text-white py-3 mb-2">Request Custom Itinerary</a>' +
+      '<button type="button" class="btn btn-outline-secondary btn-sm w-100 js-clear-plan">Clear Saved Plan</button>'
     );
   }
 
@@ -291,8 +289,8 @@
         .toggleClass("btn-outline-dark", !isSaved)
         .html(
           isSaved
-            ? '<span class="icon-heart mr-2 text-danger"></span>Saved in My Plan'
-            : '<span class="icon-heart-o mr-2"></span>Save to My Plan'
+            ? '<span class="icon-heart me-2 text-danger"></span>Saved in My Plan'
+            : '<span class="icon-heart-o me-2"></span>Save to My Plan'
         );
     }
 
@@ -322,7 +320,7 @@
           '<div class="listing-item-content">' +
             '<span class="px-3 mb-2 category bg-primary">' + formatMoney(dest.price) + ' <small>/ person</small></span>' +
             '<h2 class="mb-1"><a href="' + href + '" class="stretched-link">' + escapeHtml(dest.title) + '</a></h2>' +
-            '<p class="tp-card-loc mb-0"><span class="icon-map-marker mr-1"></span>' + escapeHtml(dest.location) + ' &bull; &#9733; ' + dest.rating.toFixed(1) + '</p>' +
+            '<p class="tp-card-loc mb-0"><span class="icon-map-marker me-1"></span>' + escapeHtml(dest.location) + ' &bull; &#9733; ' + dest.rating.toFixed(1) + '</p>' +
           '</div>' +
         '</article>' +
       '</div>'
@@ -593,12 +591,12 @@
     $("#ts-highlights-list").html(
       dest.highlights
         .map(function (h) {
-          return '<li><span class="icon-check text-primary mr-2"></span>' + escapeHtml(h) + "</li>";
+          return '<li><span class="icon-check text-primary me-2"></span>' + escapeHtml(h) + "</li>";
         })
         .join("")
     );
 
-    // Itinerary Accordion
+    // Itinerary Accordion (smooth CSS grid-template-rows transitions)
     $("#ts-itinerary-list").html(
       dest.itinerary
         .map(function (item, index) {
@@ -606,11 +604,15 @@
           return (
             '<div class="tp-itinerary-item' + (isOpen ? " open" : "") + '">' +
               '<button type="button" class="tp-itinerary-trigger" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
-                '<span><strong class="text-primary mr-2">' + escapeHtml(item.day) + ':</strong> ' + escapeHtml(item.title) + '</span>' +
-                '<span class="tp-itinerary-chevron">' + (isOpen ? "−" : "+") + '</span>' +
+                '<span><strong class="text-primary me-2">' + escapeHtml(item.day) + ':</strong> ' + escapeHtml(item.title) + '</span>' +
+                '<span class="tp-itinerary-chevron" aria-hidden="true"></span>' +
               '</button>' +
-              '<div class="tp-itinerary-panel"' + (isOpen ? "" : ' style="display:none;"') + '>' +
-                '<p class="mb-0">' + escapeHtml(item.details) + '</p>' +
+              '<div class="tp-itinerary-collapse">' +
+                '<div class="tp-itinerary-collapse-inner">' +
+                  '<div class="tp-itinerary-panel">' +
+                    '<p class="mb-0">' + escapeHtml(item.details) + '</p>' +
+                  '</div>' +
+                '</div>' +
               '</div>' +
             '</div>'
           );
@@ -618,14 +620,17 @@
         .join("")
     );
 
+    function syncExpandAllLabel() {
+      var anyClosed = $("#ts-itinerary-list .tp-itinerary-item:not(.open)").length > 0;
+      $("#ts-expand-all-days").text(anyClosed ? "Expand All" : "Collapse All");
+    }
+
     $("#ts-itinerary-list").on("click", ".tp-itinerary-trigger", function () {
       var $item = $(this).closest(".tp-itinerary-item");
-      var $panel = $item.find(".tp-itinerary-panel");
       var willOpen = !$item.hasClass("open");
       $item.toggleClass("open", willOpen);
       $(this).attr("aria-expanded", willOpen ? "true" : "false");
-      $(this).find(".tp-itinerary-chevron").text(willOpen ? "−" : "+");
-      $panel.stop(true, true).slideToggle(200);
+      syncExpandAllLabel();
     });
 
     $("#ts-expand-all-days").on("click", function () {
@@ -635,18 +640,15 @@
         var $it = $(this);
         $it.toggleClass("open", anyClosed);
         $it.find(".tp-itinerary-trigger").attr("aria-expanded", anyClosed ? "true" : "false");
-        $it.find(".tp-itinerary-chevron").text(anyClosed ? "−" : "+");
-        if (anyClosed) $it.find(".tp-itinerary-panel").slideDown(180);
-        else $it.find(".tp-itinerary-panel").slideUp(180);
       });
-      $(this).text(anyClosed ? "Collapse All" : "Expand All");
+      syncExpandAllLabel();
     });
 
     // Included & Bring
     $("#ts-included-list").html(
       dest.included
         .map(function (i) {
-          return '<li><span class="icon-check text-success mr-2"></span>' + escapeHtml(i) + "</li>";
+          return '<li><span class="icon-check text-success me-2"></span>' + escapeHtml(i) + "</li>";
         })
         .join("")
     );
@@ -654,7 +656,7 @@
     $("#ts-bring-list").html(
       dest.bring
         .map(function (b) {
-          return '<li><span class="icon-compass text-primary mr-2"></span>' + escapeHtml(b) + "</li>";
+          return '<li><span class="icon-compass text-primary me-2"></span>' + escapeHtml(b) + "</li>";
         })
         .join("")
     );
@@ -1218,7 +1220,10 @@
           "<p class=\"mb-0\"><strong>3. Zero Third-Party Selling:</strong> We never sell or share traveler contact details with outside marketers.</p>"
         );
       }
-      $("#tp-legal-modal").modal("show");
+      var modalEl = document.getElementById("tp-legal-modal");
+      if (modalEl && window.bootstrap && window.bootstrap.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      }
     });
   }
 

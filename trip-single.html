@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="css/jquery.fancybox.min.css">
     <link rel="stylesheet" href="css/owl.carousel.min.css">
     <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css">
     <link rel="stylesheet" href="css/aos.css">
 
     <!-- MAIN CSS -->
@@ -24,7 +23,7 @@
 
   </head>
 
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+  <body data-bs-spy="scroll" data-bs-target=".site-navbar-target" data-bs-offset="300">
 
     <div class="site-wrap" id="home-section">
 
@@ -44,15 +43,15 @@
 
             <div class="col-4 col-lg-3">
               <div class="site-logo">
-                <a href="index.html" class="font-weight-bold" aria-label="Trips Home">
+                <a href="index.html" class="fw-bold" aria-label="Trips Home">
                   <img src="images/logo.png" alt="Trips Logo" class="img-fluid">
                 </a>
               </div>
             </div>
 
-            <div class="col-8 col-lg-9 text-right d-flex align-items-center justify-content-end">
+            <div class="col-8 col-lg-9 text-end d-flex align-items-center justify-content-end">
 
-              <button type="button" class="tp-nav-plan-btn d-inline-flex d-lg-none mr-2 js-open-plan-drawer" aria-label="Open My Trip Plan">
+              <button type="button" class="tp-nav-plan-btn d-inline-flex d-lg-none me-2 js-open-plan-drawer" aria-label="Open My Trip Plan">
                 <span>Plan</span>
                 <span class="tp-plan-badge js-plan-count">0</span>
               </button>
@@ -63,14 +62,14 @@
                 </a>
               </span>
 
-              <nav class="site-navigation text-right ml-auto d-none d-lg-block" role="navigation">
-                <ul class="site-menu main-menu js-clone-nav ml-auto">
+              <nav class="site-navigation text-end ms-auto d-none d-lg-block" role="navigation">
+                <ul class="site-menu main-menu js-clone-nav ms-auto">
                   <li><a href="index.html" class="nav-link">Home</a></li>
                   <li><a href="about.html" class="nav-link">About</a></li>
                   <li class="active"><a href="trips.html" class="nav-link">Destinations</a></li>
                   <li><a href="blog.html" class="nav-link">Blog</a></li>
                   <li><a href="contact.html" class="nav-link">Contact</a></li>
-                  <li class="d-none d-lg-inline-block ml-2">
+                  <li class="d-none d-lg-inline-block ms-2">
                     <button type="button" class="tp-nav-plan-btn js-open-plan-drawer">
                       <span>My Plan</span>
                       <span class="tp-plan-badge js-plan-count">0</span>
@@ -87,14 +86,14 @@
 
     <div id="trip-single-app">
       <div class="ftco-blocks-cover-1">
-        <div class="site-section-cover tp-inner-hero overlay" id="ts-hero-cover" style="background-image: url('images/img_4.jpg')">
+        <div class="site-section-cover tp-inner-hero overlay" id="ts-hero-cover" style="background-image: url('images/tawang-sela.jpg')">
           <div class="container">
             <div class="row align-items-center justify-content-center text-center">
               <div class="col-md-8" data-aos="fade-up">
-                <span class="d-inline-block text-uppercase font-weight-bold mb-2" id="ts-hero-category" style="color: #efba6c; letter-spacing: 0.14em; font-size: 0.85rem;">Destination</span>
+                <span class="d-inline-block text-uppercase fw-bold mb-2" id="ts-hero-category" style="color: #efba6c; letter-spacing: 0.14em; font-size: 0.85rem;">Destination</span>
                 <h1 class="mb-3 text-white" id="ts-hero-title">Loading Destination...</h1>
                 <p class="mb-3" id="ts-hero-subtitle"></p>
-                <span class="d-inline-block px-4 py-2 rounded-pill font-weight-bold" style="background: #efba6c; color: #1e293b;" id="ts-hero-price">&#8377;0 / person</span>
+                <span class="d-inline-block px-4 py-2 rounded-pill fw-bold" style="background: #efba6c; color: #1e293b;" id="ts-hero-price">&#8377;0 / person</span>
               </div>
             </div>
           </div>
@@ -109,9 +108,9 @@
             <span class="mx-2 text-muted">/</span>
             <a href="trips.html">Destinations</a>
             <span class="mx-2 text-muted">/</span>
-            <span class="font-weight-bold text-black" id="ts-breadcrumb-current">Destination</span>
+            <span class="fw-bold text-black" id="ts-breadcrumb-current">Destination</span>
           </div>
-          <a href="trips.html" class="small font-weight-bold text-primary">&larr; All Destinations</a>
+          <a href="trips.html" class="small fw-bold text-primary">&larr; All Destinations</a>
         </div>
       </nav>
 
@@ -147,18 +146,18 @@
             <div class="col-lg-7 mb-5 mb-lg-0">
               <div class="mb-5">
                 <span class="subtitle-39191">Overview</span>
-                <h2 class="h3 font-weight-bold mb-3">About This Journey</h2>
+                <h2 class="h3 fw-bold mb-3">About This Journey</h2>
                 <div id="ts-overview-body"></div>
               </div>
 
               <div class="mb-5">
-                <h3 class="h4 font-weight-bold mb-3">Trip Highlights</h3>
+                <h3 class="h4 fw-bold mb-3">Trip Highlights</h3>
                 <ul class="tp-highlights-list" id="ts-highlights-list"></ul>
               </div>
 
               <div class="mb-5">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                  <h3 class="h4 font-weight-bold mb-0">Day-by-Day Itinerary</h3>
+                  <h3 class="h4 fw-bold mb-0">Day-by-Day Itinerary</h3>
                   <button type="button" class="btn btn-sm btn-outline-secondary" id="ts-expand-all-days">Expand All</button>
                 </div>
                 <div id="ts-itinerary-list"></div>
@@ -167,20 +166,20 @@
               <div class="row mb-5">
                 <div class="col-md-6 mb-4 mb-md-0">
                   <div class="p-4 rounded bg-light h-100">
-                    <h4 class="h5 font-weight-bold mb-3">What's Included</h4>
+                    <h4 class="h5 fw-bold mb-3">What's Included</h4>
                     <ul class="tp-check-list" id="ts-included-list"></ul>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="p-4 rounded bg-light h-100">
-                    <h4 class="h5 font-weight-bold mb-3">What to Pack</h4>
+                    <h4 class="h5 fw-bold mb-3">What to Pack</h4>
                     <ul class="tp-check-list" id="ts-bring-list"></ul>
                   </div>
                 </div>
               </div>
 
               <div>
-                <h3 class="h4 font-weight-bold mb-3">Destination Gallery</h3>
+                <h3 class="h4 fw-bold mb-3">Destination Gallery</h3>
                 <div class="row" id="ts-gallery-grid"></div>
               </div>
             </div>
@@ -191,22 +190,22 @@
                 <div class="d-flex justify-content-between align-items-baseline border-bottom pb-3 mb-4">
                   <div>
                     <span class="small text-muted d-block">Starting from</span>
-                    <span class="h3 font-weight-bold text-black mb-0" id="ts-sidebar-rate">&#8377;0</span>
+                    <span class="h3 fw-bold text-black mb-0" id="ts-sidebar-rate">&#8377;0</span>
                     <span class="small text-muted">/ person</span>
                   </div>
                   <button type="button" id="js-single-save-btn" class="btn btn-sm btn-outline-dark" data-trip-id="">
-                    <span class="icon-heart-o mr-2"></span>Save to My Plan
+                    <span class="icon-heart-o me-2"></span>Save to My Plan
                   </button>
                 </div>
 
                 <form id="ts-booking-form" novalidate>
-                  <div class="form-group">
-                    <label for="ts-date-input" class="small font-weight-bold text-uppercase text-muted">Departure Date</label>
+                  <div class="mb-3">
+                    <label for="ts-date-input" class="small fw-bold text-uppercase text-muted">Departure Date</label>
                     <input type="text" id="ts-date-input" class="form-control datepicker" placeholder="Choose departure date" autocomplete="off" required>
                   </div>
 
-                  <div class="form-group">
-                    <label for="ts-travelers-input" class="small font-weight-bold text-uppercase text-muted">Travelers</label>
+                  <div class="mb-3">
+                    <label for="ts-travelers-input" class="small fw-bold text-uppercase text-muted">Travelers</label>
                     <div class="tp-stepper">
                       <button type="button" id="ts-travelers-minus" aria-label="Decrease travelers">&minus;</button>
                       <input type="text" id="ts-travelers-input" class="form-control" value="2" readonly aria-label="Number of travelers">
@@ -214,24 +213,24 @@
                     </div>
                   </div>
 
-                  <div class="form-group">
-                    <label for="ts-tier-select" class="small font-weight-bold text-uppercase text-muted">Stay &amp; Comfort Tier</label>
-                    <select id="ts-tier-select" class="form-control">
+                  <div class="mb-3">
+                    <label for="ts-tier-select" class="small fw-bold text-uppercase text-muted">Stay &amp; Comfort Tier</label>
+                    <select id="ts-tier-select" class=\"form-select\">
                       <option value="standard">Explorer Standard (Included)</option>
                       <option value="boutique">Boutique Lodge (+25%)</option>
                       <option value="luxury">Private Luxury (+60%)</option>
                     </select>
                   </div>
 
-                  <div class="form-group mb-2">
-                    <span class="small font-weight-bold text-uppercase text-muted d-block mb-2">Optional Add-Ons</span>
-                    <div class="custom-control custom-checkbox mb-2">
-                      <input type="checkbox" class="custom-control-input" id="ts-addon-transfers">
-                      <label class="custom-control-label" for="ts-addon-transfers">Private Guwahati / Airport Transfers (+&#8377;1,800 / person)</label>
+                  <div class="mb-3 mb-2">
+                    <span class="small fw-bold text-uppercase text-muted d-block mb-2">Optional Add-Ons</span>
+                    <div class="form-check mb-2">
+                      <input type="checkbox" class="form-check-input" id="ts-addon-transfers">
+                      <label class="form-check-label" for="ts-addon-transfers">Private Guwahati / Airport Transfers (+&#8377;1,800 / person)</label>
                     </div>
-                    <div class="custom-control custom-checkbox">
-                      <input type="checkbox" class="custom-control-input" id="ts-addon-photo">
-                      <label class="custom-control-label" for="ts-addon-photo">Dedicated Sunrise Photo Guide (+&#8377;3,500 / trip)</label>
+                    <div class="form-check">
+                      <input type="checkbox" class="form-check-input" id="ts-addon-photo">
+                      <label class="form-check-label" for="ts-addon-photo">Dedicated Sunrise Photo Guide (+&#8377;3,500 / trip)</label>
                     </div>
                   </div>
 
@@ -249,13 +248,13 @@
                       <strong id="ts-calc-photo-val">&#8377;0</strong>
                     </div>
                     <div class="d-flex justify-content-between border-top pt-2 mt-2">
-                      <span class="font-weight-bold text-black">Estimated Total</span>
+                      <span class="fw-bold text-black">Estimated Total</span>
                       <strong class="h5 mb-0 text-black" id="ts-calc-total">&#8377;0</strong>
                     </div>
                   </div>
 
-                  <button type="submit" class="btn btn-primary btn-block text-white py-3 mb-2">Reserve in My Trip Plan</button>
-                  <a href="contact.html" id="ts-inquire-link" class="btn btn-outline-dark btn-block py-2">Ask a Specialist About This Trip</a>
+                  <button type="submit" class="btn btn-primary w-100 text-white py-3 mb-2">Reserve in My Trip Plan</button>
+                  <a href="contact.html" id="ts-inquire-link" class="btn btn-outline-dark w-100 py-2">Ask a Specialist About This Trip</a>
 
                   <div id="ts-booking-feedback" style="display:none;"></div>
                 </form>
@@ -309,9 +308,9 @@
               </div>
             </div>
           </div>
-          <div class="col-lg-8 ml-auto">
+          <div class="col-lg-8 ms-auto">
             <div class="row">
-              <div class="col-lg-6 ml-auto mb-4 mb-lg-0">
+              <div class="col-lg-6 ms-auto mb-4 mb-lg-0">
                 <h2 class="footer-heading mb-4">Quick Links</h2>
                 <ul class="list-unstyled">
                   <li><a href="about.html">About Us</a></li>
@@ -326,7 +325,7 @@
                 <h2 class="footer-heading mb-4">Newsletter</h2>
                 <p>Get seasonal trail openings, Inner Line Permit updates, and small-group Northeast India departures twice a month.</p>
                 <form class="d-flex subscribe js-newsletter-form" novalidate>
-                  <input type="email" class="form-control mr-3" placeholder="Email address" required>
+                  <input type="email" class="form-control me-3" placeholder="Email address" required>
                   <input type="submit" value="Send" class="btn btn-primary text-white">
                 </form>
               </div>
@@ -349,19 +348,13 @@
 
     </div>
 
-    <script src="js/jquery-3.3.1.min.js"></script>
-    <script src="js/jquery-migrate-3.0.0.js"></script>
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/owl.carousel.min.js"></script>
     <script src="js/jquery.sticky.js"></script>
-    <script src="js/jquery.waypoints.min.js"></script>
-    <script src="js/jquery.animateNumber.min.js"></script>
     <script src="js/jquery.fancybox.min.js"></script>
-    <script src="js/jquery.stellar.min.js"></script>
     <script src="js/jquery.easing.1.3.js"></script>
     <script src="js/bootstrap-datepicker.min.js"></script>
-    <script src="js/isotope.pkgd.min.js"></script>
     <script src="js/aos.js"></script>
 
     <script src="js/main.js"></script>
