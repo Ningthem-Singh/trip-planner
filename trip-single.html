@@ -2,11 +2,11 @@
 <html lang="en">
 
   <head>
-    <title>Trips &mdash; Website Template by Colorlib</title>
+    <title>Destination Details — Trips Planner</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,600,700,900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="fonts/icomoon/style.css">
 
@@ -20,12 +20,12 @@
 
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/custom.css">
 
   </head>
 
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
 
-    
     <div class="site-wrap" id="home-section">
 
       <div class="site-mobile-menu site-navbar-target">
@@ -37,163 +37,300 @@
         <div class="site-mobile-menu-body"></div>
       </div>
 
-
-
-      <header class="site-navbar site-navbar-target" role="banner">
+      <header class="site-navbar js-sticky-header site-navbar-target" role="banner">
 
         <div class="container">
           <div class="row align-items-center position-relative">
 
-            <div class="col-3 ">
+            <div class="col-4 col-lg-3">
               <div class="site-logo">
-                <a href="index.html" class="font-weight-bold">
-                  <img src="images/logo.png" alt="Image" class="img-fluid">
+                <a href="index.html" class="font-weight-bold" aria-label="Trips Home">
+                  <img src="images/logo.png" alt="Trips Logo" class="img-fluid">
                 </a>
               </div>
             </div>
 
-            <div class="col-9  text-right">
-              
+            <div class="col-8 col-lg-9 text-right d-flex align-items-center justify-content-end">
 
-              <span class="d-inline-block d-lg-none"><a href="#" class="text-white site-menu-toggle js-menu-toggle py-5 text-white"><span class="icon-menu h3 text-white"></span></a></span>
+              <button type="button" class="tp-nav-plan-btn d-inline-flex d-lg-none mr-2 js-open-plan-drawer" aria-label="Open My Trip Plan">
+                <span>Plan</span>
+                <span class="tp-plan-badge js-plan-count">0</span>
+              </button>
 
-              
+              <span class="d-inline-block d-lg-none">
+                <a href="#" class="site-menu-toggle js-menu-toggle" aria-label="Toggle navigation menu">
+                  <span class="icon-menu h3"></span>
+                </a>
+              </span>
 
               <nav class="site-navigation text-right ml-auto d-none d-lg-block" role="navigation">
-                <ul class="site-menu main-menu js-clone-nav ml-auto ">
+                <ul class="site-menu main-menu js-clone-nav ml-auto">
                   <li><a href="index.html" class="nav-link">Home</a></li>
                   <li><a href="about.html" class="nav-link">About</a></li>
-                  <li class="active"><a href="trips.html" class="nav-link">Trips</a></li>
+                  <li class="active"><a href="trips.html" class="nav-link">Destinations</a></li>
                   <li><a href="blog.html" class="nav-link">Blog</a></li>
                   <li><a href="contact.html" class="nav-link">Contact</a></li>
+                  <li class="d-none d-lg-inline-block ml-2">
+                    <button type="button" class="tp-nav-plan-btn js-open-plan-drawer">
+                      <span>My Plan</span>
+                      <span class="tp-plan-badge js-plan-count">0</span>
+                    </button>
+                  </li>
                 </ul>
               </nav>
             </div>
 
-            
           </div>
         </div>
 
       </header>
 
-    <div class="ftco-blocks-cover-1">
-      <div class="site-section-cover overlay" style="background-image: url('images/img_4.jpg')">
+    <div id="trip-single-app">
+      <div class="ftco-blocks-cover-1">
+        <div class="site-section-cover tp-inner-hero overlay" id="ts-hero-cover" style="background-image: url('images/img_4.jpg')">
+          <div class="container">
+            <div class="row align-items-center justify-content-center text-center">
+              <div class="col-md-8" data-aos="fade-up">
+                <span class="d-inline-block text-uppercase font-weight-bold mb-2" id="ts-hero-category" style="color: #efba6c; letter-spacing: 0.14em; font-size: 0.85rem;">Destination</span>
+                <h1 class="mb-3 text-white" id="ts-hero-title">Loading Destination...</h1>
+                <p class="mb-3" id="ts-hero-subtitle"></p>
+                <span class="d-inline-block px-4 py-2 rounded-pill font-weight-bold" style="background: #efba6c; color: #1e293b;" id="ts-hero-price">$0 / person</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap" style="gap: 8px;">
+          <div>
+            <a href="index.html">Home</a>
+            <span class="mx-2 text-muted">/</span>
+            <a href="trips.html">Destinations</a>
+            <span class="mx-2 text-muted">/</span>
+            <span class="font-weight-bold text-black" id="ts-breadcrumb-current">Destination</span>
+          </div>
+          <a href="trips.html" class="small font-weight-bold text-primary">&larr; All Destinations</a>
+        </div>
+      </nav>
+
+      <div class="site-section py-5">
         <div class="container">
-          <div class="row align-items-center justify-content-center text-center">
-            <div class="col-md-5" data-aos="fade-up">
-              <span class="text-white d-block mb-4">Price: <strong>$200.00</strong></span>
-              <h1 class="mb-3 text-white">Expedita fugiat</h1>
-              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta veritatis in tenetur doloremque, maiores doloribus officia iste. Dolores.</p>
-              
+
+          <!-- Quick Facts Strip -->
+          <div class="tp-facts-strip">
+            <div class="tp-fact-box">
+              <span class="tp-fact-label">Duration</span>
+              <span class="tp-fact-value" id="ts-fact-duration">—</span>
+            </div>
+            <div class="tp-fact-box">
+              <span class="tp-fact-label">Difficulty</span>
+              <span class="tp-fact-value" id="ts-fact-difficulty">—</span>
+            </div>
+            <div class="tp-fact-box">
+              <span class="tp-fact-label">Group Size</span>
+              <span class="tp-fact-value" id="ts-fact-group">—</span>
+            </div>
+            <div class="tp-fact-box">
+              <span class="tp-fact-label">Best Season</span>
+              <span class="tp-fact-value" id="ts-fact-season">—</span>
+            </div>
+            <div class="tp-fact-box">
+              <span class="tp-fact-label">Traveler Rating</span>
+              <span class="tp-fact-value" id="ts-fact-rating">—</span>
             </div>
           </div>
+
+          <div class="row">
+            <!-- Left Content Column -->
+            <div class="col-lg-7 mb-5 mb-lg-0">
+              <div class="mb-5">
+                <span class="subtitle-39191">Overview</span>
+                <h2 class="h3 font-weight-bold mb-3">About This Journey</h2>
+                <div id="ts-overview-body"></div>
+              </div>
+
+              <div class="mb-5">
+                <h3 class="h4 font-weight-bold mb-3">Trip Highlights</h3>
+                <ul class="tp-highlights-list" id="ts-highlights-list"></ul>
+              </div>
+
+              <div class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h3 class="h4 font-weight-bold mb-0">Day-by-Day Itinerary</h3>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="ts-expand-all-days">Expand All</button>
+                </div>
+                <div id="ts-itinerary-list"></div>
+              </div>
+
+              <div class="row mb-5">
+                <div class="col-md-6 mb-4 mb-md-0">
+                  <div class="p-4 rounded bg-light h-100">
+                    <h4 class="h5 font-weight-bold mb-3">What's Included</h4>
+                    <ul class="tp-check-list" id="ts-included-list"></ul>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-4 rounded bg-light h-100">
+                    <h4 class="h5 font-weight-bold mb-3">What to Pack</h4>
+                    <ul class="tp-check-list" id="ts-bring-list"></ul>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="h4 font-weight-bold mb-3">Destination Gallery</h3>
+                <div class="row" id="ts-gallery-grid"></div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Planner Sidebar -->
+            <div class="col-lg-5">
+              <aside class="tp-booking-card" aria-label="Customize and book this trip">
+                <div class="d-flex justify-content-between align-items-baseline border-bottom pb-3 mb-4">
+                  <div>
+                    <span class="small text-muted d-block">Starting from</span>
+                    <span class="h3 font-weight-bold text-black mb-0" id="ts-sidebar-rate">$0</span>
+                    <span class="small text-muted">/ person</span>
+                  </div>
+                  <button type="button" id="js-single-save-btn" class="btn btn-sm btn-outline-dark" data-trip-id="">
+                    <span class="icon-heart-o mr-2"></span>Save to My Plan
+                  </button>
+                </div>
+
+                <form id="ts-booking-form" novalidate>
+                  <div class="form-group">
+                    <label for="ts-date-input" class="small font-weight-bold text-uppercase text-muted">Departure Date</label>
+                    <input type="text" id="ts-date-input" class="form-control datepicker" placeholder="Choose departure date" autocomplete="off" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ts-travelers-input" class="small font-weight-bold text-uppercase text-muted">Travelers</label>
+                    <div class="tp-stepper">
+                      <button type="button" id="ts-travelers-minus" aria-label="Decrease travelers">&minus;</button>
+                      <input type="text" id="ts-travelers-input" class="form-control" value="2" readonly aria-label="Number of travelers">
+                      <button type="button" id="ts-travelers-plus" aria-label="Increase travelers">+</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="ts-tier-select" class="small font-weight-bold text-uppercase text-muted">Stay &amp; Comfort Tier</label>
+                    <select id="ts-tier-select" class="form-control">
+                      <option value="standard">Explorer Standard (Included)</option>
+                      <option value="boutique">Boutique Lodge (+25%)</option>
+                      <option value="luxury">Private Luxury (+60%)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group mb-2">
+                    <span class="small font-weight-bold text-uppercase text-muted d-block mb-2">Optional Add-Ons</span>
+                    <div class="custom-control custom-checkbox mb-2">
+                      <input type="checkbox" class="custom-control-input" id="ts-addon-transfers">
+                      <label class="custom-control-label" for="ts-addon-transfers">Private Airport Transfers (+$45 / person)</label>
+                    </div>
+                    <div class="custom-control custom-checkbox">
+                      <input type="checkbox" class="custom-control-input" id="ts-addon-photo">
+                      <label class="custom-control-label" for="ts-addon-photo">Dedicated Sunrise Photo Guide (+$80 / trip)</label>
+                    </div>
+                  </div>
+
+                  <div class="tp-calc-summary">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span id="ts-calc-base-label">Trip base</span>
+                      <strong id="ts-calc-base-val">$0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1" id="ts-calc-transfers-row" style="display:none;">
+                      <span>Airport Transfers</span>
+                      <strong id="ts-calc-transfers-val">$0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1" id="ts-calc-photo-row" style="display:none;">
+                      <span>Photo Guide Add-On</span>
+                      <strong id="ts-calc-photo-val">$0</strong>
+                    </div>
+                    <div class="d-flex justify-content-between border-top pt-2 mt-2">
+                      <span class="font-weight-bold text-black">Estimated Total</span>
+                      <strong class="h5 mb-0 text-black" id="ts-calc-total">$0</strong>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-block text-white py-3 mb-2">Reserve in My Trip Plan</button>
+                  <a href="contact.html" id="ts-inquire-link" class="btn btn-outline-dark btn-block py-2">Ask a Specialist About This Trip</a>
+
+                  <div id="ts-booking-feedback" style="display:none;"></div>
+                </form>
+              </aside>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Related Destinations -->
+      <div class="site-section bg-light py-5">
+        <div class="container">
+          <div class="row justify-content-center text-center mb-4">
+            <div class="col-md-8">
+              <div class="heading-39101 mb-4">
+                <span class="backdrop text-center">Explore More</span>
+                <span class="subtitle-39191">Keep Planning</span>
+                <h3>Other Destinations You Might Love</h3>
+              </div>
+            </div>
+          </div>
+          <div class="row" id="ts-related-grid"></div>
         </div>
       </div>
     </div>
-
-
-    <div class="site-section">
-
-      <div class="container">
-        <div class="row justify-content-center text-center mb-5">
-          <div class="col-md-12">
-            <div class="heading-39101 mb-5">
-              <span class="backdrop text-center">Journey Begin</span>
-              <span class="subtitle-39191">Journey</span>
-              <h3>Your Journey Starts Here</h3>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="row mt-5 pt-5">
-          <div class="col-md-6">
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Officia facere sed non necessitatibus pariatur, dignissimos rem hic eligendi assumenda quasi, sequi voluptatum voluptatibus praesentium dolorum! Vero necessitatibus nemo cumque, a ut tempore. Accusamus perferendis tenetur molestiae soluta architecto consequuntur laudantium, iusto sed, asperiores necessitatibus molestias libero deserunt mollitia quas consequatur.</p>
-            <p>Totam sunt nam, quos cum officiis, ab incidunt doloribus delectus, quas quam excepturi. Id, eaque placeat distinctio consectetur enim reiciendis alias pariatur atque tempora ea ab dolorem earum exercitationem libero repellat modi voluptate! Fugit architecto magnam ea sunt minima asperiores. Numquam illum, error expedita vel debitis excepturi, voluptatem laborum reprehenderit!</p>
-            <p>Quo pariatur dolores commodi quas, fugit tenetur quam aperiam veniam. Veniam dolorum ipsum facilis sint sunt, sequi, ex similique numquam neque sed reprehenderit veritatis distinctio dolorem debitis, ducimus explicabo dolore. Cumque placeat beatae sint laboriosam molestias nobis possimus porro necessitatibus est delectus, asperiores at, sed aspernatur perferendis temporibus, alias voluptatibus.</p>
-            <p>Vitae consectetur dolor delectus ipsa rem, eos. Veritatis vero facilis, illo deserunt in aliquam dolore ex consequuntur facere laborum tempore provident voluptate porro voluptatem suscipit iure praesentium sint temporibus, reprehenderit. Nisi reprehenderit molestias sed obcaecati nostrum, dolor illum, debitis quis, quisquam eveniet totam. Eaque, nobis. Tenetur deleniti amet, atque fugiat.</p>
-            <p>Illo a voluptate nam amet explicabo officia doloribus? At harum mollitia doloremque deserunt repellat perspiciatis in aliquam quos cumque, deleniti exercitationem. Placeat soluta laboriosam ullam dicta ducimus, in atque temporibus molestias distinctio dolorum, tenetur rerum velit cumque asperiores id earum corporis, neque officiis libero voluptatem! Commodi nostrum iste tenetur, ea.</p>
-
-            <p><a href="#" class="btn btn-primary py-3 px-4 my-4">Contact Us</a></p>
-          </div>
-          <div class="col-md-6">
-            <img src="images/img_4.jpg" alt="Image" class="img-fluid">
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-
-    <div class="site-section py-5">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-6">
-            <div class="heading-39101 mb-5">
-              <span class="backdrop">Story</span>
-              <span class="subtitle-39191">Discover Story</span>
-              <h3>Our Story</h3>
-            </div>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi quae expedita fugiat quo incidunt, possimus temporibus aperiam eum, quaerat sapiente.</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dignissimos debitis enim a pariatur molestiae.</p>
-          </div>
-          <div class="col-md-6" data-aos="fade-right">
-            <img src="images/traveler.jpg" alt="Image" class="img-fluid">
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    
 
     <footer class="site-footer bg-light">
       <div class="container">
         <div class="row">
-          <div class="col-lg-3">
+          <div class="col-lg-3 mb-4 mb-lg-0">
             <h2 class="footer-heading mb-3">Instagram</h2>
             <div class="row">
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_1.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_1.jpg" data-fancybox="footer-insta" data-caption="Alpine morning trail"><img src="images/insta_1.jpg" alt="Alpine morning trail" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_2.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_2.jpg" data-fancybox="footer-insta" data-caption="Coastal cliffside lookout"><img src="images/insta_2.jpg" alt="Coastal cliffside lookout" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_3.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_3.jpg" data-fancybox="footer-insta" data-caption="Ridge sunrise hike"><img src="images/insta_3.jpg" alt="Ridge sunrise hike" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_4.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_4.jpg" data-fancybox="footer-insta" data-caption="Canyon sunset camp"><img src="images/insta_4.jpg" alt="Canyon sunset camp" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_5.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_5.jpg" data-fancybox="footer-insta" data-caption="Andaman turquoise cove"><img src="images/insta_5.jpg" alt="Andaman turquoise cove" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_6.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_6.jpg" data-fancybox="footer-insta" data-caption="Forest mist canopy"><img src="images/insta_6.jpg" alt="Forest mist canopy" class="img-fluid"></a>
               </div>
             </div>
           </div>
           <div class="col-lg-8 ml-auto">
             <div class="row">
-              <div class="col-lg-6 ml-auto">
+              <div class="col-lg-6 ml-auto mb-4 mb-lg-0">
                 <h2 class="footer-heading mb-4">Quick Links</h2>
                 <ul class="list-unstyled">
-                  <li><a href="#">About Us</a></li>
-                  <li><a href="#">Testimonials</a></li>
-                  <li><a href="#">Terms of Service</a></li>
-                  <li><a href="#">Privacy</a></li>
-                  <li><a href="#">Contact Us</a></li>
+                  <li><a href="about.html">About Us</a></li>
+                  <li><a href="trips.html">Destinations</a></li>
+                  <li><a href="index.html#testimonials">Testimonials</a></li>
+                  <li><a href="#terms" class="js-open-legal" data-legal="terms">Terms of Service</a></li>
+                  <li><a href="#privacy" class="js-open-legal" data-legal="privacy">Privacy Policy</a></li>
+                  <li><a href="contact.html">Contact Us</a></li>
                 </ul>
               </div>
               <div class="col-lg-6">
                 <h2 class="footer-heading mb-4">Newsletter</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt odio iure animi ullam quam, deleniti rem!</p>
-                <form action="#" class="d-flex" class="subscribe">
-                  <input type="text" class="form-control mr-3" placeholder="Email">
-                  <input type="submit" value="Send" class="btn btn-primary">
+                <p>Get seasonal trail openings, new campervan routes, and small-group departure alerts twice a month.</p>
+                <form class="d-flex subscribe js-newsletter-form" novalidate>
+                  <input type="email" class="form-control mr-3" placeholder="Email address" required>
+                  <input type="submit" value="Send" class="btn btn-primary text-white">
                 </form>
               </div>
-              
+
             </div>
           </div>
         </div>
@@ -201,9 +338,7 @@
           <div class="col-md-12">
             <div class="border-top pt-5">
               <p>
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-            Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart text-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" >Colorlib</a>
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            Copyright &copy;<script>document.write(new Date().getFullYear());</script> Trips Planner. All rights reserved | Template base by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a>
             </p>
             </div>
           </div>
@@ -230,8 +365,9 @@
     <script src="js/aos.js"></script>
 
     <script src="js/main.js"></script>
+    <script src="js/trip-data.js"></script>
+    <script src="js/trip-planner.js"></script>
 
   </body>
 
 </html>
-

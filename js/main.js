@@ -240,7 +240,10 @@ jQuery(document).ready(function($) {
 	var siteDatePicker = function() {
 
 		if ( $('.datepicker').length > 0 ) {
-			$('.datepicker').datepicker();
+			$('.datepicker').datepicker({
+				autoclose: true,
+				todayHighlight: true
+			});
 		}
 
 	};

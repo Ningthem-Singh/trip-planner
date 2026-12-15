@@ -2,11 +2,11 @@
 <html lang="en">
 
   <head>
-    <title>Trips &mdash; Website Template by Colorlib</title>
+    <title>Destinations — Trips Planner</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,700,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:400,600,700,900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="fonts/icomoon/style.css">
 
@@ -20,12 +20,12 @@
 
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/custom.css">
 
   </head>
 
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
 
-    
     <div class="site-wrap" id="home-section">
 
       <div class="site-mobile-menu site-navbar-target">
@@ -37,220 +37,191 @@
         <div class="site-mobile-menu-body"></div>
       </div>
 
-
-
-      <header class="site-navbar site-navbar-target" role="banner">
+      <header class="site-navbar js-sticky-header site-navbar-target" role="banner">
 
         <div class="container">
           <div class="row align-items-center position-relative">
 
-            <div class="col-3 ">
+            <div class="col-4 col-lg-3">
               <div class="site-logo">
-                <a href="index.html" class="font-weight-bold">
-                  <img src="images/logo.png" alt="Image" class="img-fluid">
+                <a href="index.html" class="font-weight-bold" aria-label="Trips Home">
+                  <img src="images/logo.png" alt="Trips Logo" class="img-fluid">
                 </a>
               </div>
             </div>
 
-            <div class="col-9  text-right">
-              
+            <div class="col-8 col-lg-9 text-right d-flex align-items-center justify-content-end">
 
-              <span class="d-inline-block d-lg-none"><a href="#" class="text-white site-menu-toggle js-menu-toggle py-5 text-white"><span class="icon-menu h3 text-white"></span></a></span>
+              <button type="button" class="tp-nav-plan-btn d-inline-flex d-lg-none mr-2 js-open-plan-drawer" aria-label="Open My Trip Plan">
+                <span>Plan</span>
+                <span class="tp-plan-badge js-plan-count">0</span>
+              </button>
 
-              
+              <span class="d-inline-block d-lg-none">
+                <a href="#" class="site-menu-toggle js-menu-toggle" aria-label="Toggle navigation menu">
+                  <span class="icon-menu h3"></span>
+                </a>
+              </span>
 
               <nav class="site-navigation text-right ml-auto d-none d-lg-block" role="navigation">
-                <ul class="site-menu main-menu js-clone-nav ml-auto ">
+                <ul class="site-menu main-menu js-clone-nav ml-auto">
                   <li><a href="index.html" class="nav-link">Home</a></li>
                   <li><a href="about.html" class="nav-link">About</a></li>
-                  <li class="active"><a href="trips.html" class="nav-link">Trips</a></li>
+                  <li class="active"><a href="trips.html" class="nav-link">Destinations</a></li>
                   <li><a href="blog.html" class="nav-link">Blog</a></li>
                   <li><a href="contact.html" class="nav-link">Contact</a></li>
+                  <li class="d-none d-lg-inline-block ml-2">
+                    <button type="button" class="tp-nav-plan-btn js-open-plan-drawer">
+                      <span>My Plan</span>
+                      <span class="tp-plan-badge js-plan-count">0</span>
+                    </button>
+                  </li>
                 </ul>
               </nav>
             </div>
 
-            
           </div>
         </div>
 
       </header>
 
     <div class="ftco-blocks-cover-1">
-      <div class="site-section-cover overlay" style="background-image: url('images/hero_1.jpg')">
+      <div class="site-section-cover tp-inner-hero overlay" style="background-image: url('images/hero_1.jpg')">
         <div class="container">
           <div class="row align-items-center justify-content-center text-center">
-            <div class="col-md-5" data-aos="fade-up">
-              <h1 class="mb-3 text-white">Trips List</h1>
-              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta veritatis in tenetur doloremque, maiores doloribus officia iste. Dolores.</p>
-              
+            <div class="col-md-7" data-aos="fade-up">
+              <h1 class="mb-3 text-white">Explore Destinations</h1>
+              <p class="mb-0">Filter by travel style, budget, or keyword — then click any destination to customize your dates, comfort level, and full day-by-day itinerary.</p>
             </div>
           </div>
         </div>
       </div>
     </div>
-
 
     <div class="site-section">
 
       <div class="container">
         <div class="row justify-content-center text-center">
-          <div class="col-md-7">
-            <div class="heading-39101 mb-5">
-              <span class="backdrop text-center">Journey</span>
-              <span class="subtitle-39191">Journey</span>
+          <div class="col-md-8">
+            <div class="heading-39101 mb-4">
+              <span class="backdrop text-center">Destinations</span>
+              <span class="subtitle-39191">Trip Catalog</span>
               <h3>Your Journey Starts Here</h3>
             </div>
           </div>
         </div>
-        <div class="row">
-          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
-            <div class="listing-item">
-              <div class="listing-image">
-                <img src="images/img_1.jpg" alt="Image" class="img-fluid">
-              </div>
-              <div class="listing-item-content">
-                <a class="px-3 mb-3 category bg-primary" href="#">$200.00</a>
-                <h2 class="mb-1"><a href="trip-single.html">Dignissimos debitis</a></h2>
-              </div>
+
+        <!-- Interactive Filter & Search Toolbar -->
+        <div class="tp-filter-toolbar">
+          <div class="row align-items-center mb-3">
+            <div class="col-lg-5 mb-3 mb-lg-0">
+              <label for="trips-search" class="sr-only">Search destinations</label>
+              <input type="text" id="trips-search" class="form-control" placeholder="Search destination, region, or activity (e.g. Dolomites, Utah)...">
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3 mb-lg-0">
+              <label for="trips-budget" class="sr-only">Filter by budget</label>
+              <select id="trips-budget" class="form-control">
+                <option value="all">Budget: Any Price</option>
+                <option value="300">Under $300 / person</option>
+                <option value="500">Under $500 / person</option>
+                <option value="700">Under $700 / person</option>
+              </select>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <label for="trips-sort" class="sr-only">Sort destinations</label>
+              <select id="trips-sort" class="form-control">
+                <option value="featured">Sort: Featured Curated</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="duration-asc">Duration: Shortest First</option>
+                <option value="rating-desc">Top Rated</option>
+              </select>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
-            <div class="listing-item">
-              <div class="listing-image">
-                <img src="images/img_2.jpg" alt="Image" class="img-fluid">
-              </div>
-              <div class="listing-item-content">
-                <a class="px-3 mb-3 category bg-primary" href="#">$390.00</a>
-                <h2 class="mb-1"><a href="trip-single.html">Consectetur adipisicing</a></h2>
-              </div>
-            </div>
+          <div class="d-flex flex-wrap justify-content-between align-items-center" style="gap: 12px;">
+            <div class="tp-filter-pills" id="trips-category-pills"></div>
+            <div class="small font-weight-bold text-muted" id="trips-results-count"></div>
           </div>
+        </div>
 
-          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
-            <div class="listing-item">
-              <div class="listing-image">
-                <img src="images/img_3.jpg" alt="Image" class="img-fluid">
-              </div>
-              <div class="listing-item-content">
-                <a class="px-3 mb-3 category bg-primary" href="#">$180.00</a>
-                <h2 class="mb-1"><a href="trip-single.html">Temporibus aperiam</a></h2>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
-            <div class="listing-item">
-              <div class="listing-image">
-                <img src="images/img_4.jpg" alt="Image" class="img-fluid">
-              </div>
-              <div class="listing-item-content">
-                <a class="px-3 mb-3 category bg-primary" href="#">$600.00</a>
-                <h2 class="mb-1"><a href="trip-single.html">Expedita fugiat</a></h2>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
-            <div class="listing-item">
-              <div class="listing-image">
-                <img src="images/img_5.jpg" alt="Image" class="img-fluid">
-              </div>
-              <div class="listing-item-content">
-                <a class="px-3 mb-3 category bg-primary" href="#">$330.00</a>
-                <h2 class="mb-1"><a href="trip-single.html">Consectetur adipisicing</a></h2>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
-            <div class="listing-item">
-              <div class="listing-image">
-                <img src="images/img_6.jpg" alt="Image" class="img-fluid">
-              </div>
-              <div class="listing-item-content">
-                <a class="px-3 mb-3 category bg-primary" href="#">$450.00</a>
-                <h2 class="mb-1"><a href="trip-single.html">Consectetur Amet</a></h2>
-              </div>
-            </div>
-          </div>
-
+        <div class="row" id="trips-catalog-grid">
+          <!-- Populated dynamically by js/trip-planner.js -->
         </div>
 
       </div>
     </div>
 
-
-    <div class="site-section py-5">
+    <div class="site-section bg-light py-5">
       <div class="container">
         <div class="row align-items-center">
-          <div class="col-md-6">
-            <div class="heading-39101 mb-5">
-              <span class="backdrop">Story</span>
-              <span class="subtitle-39191">Discover Story</span>
-              <h3>Our Story</h3>
+          <div class="col-md-6 mb-4 mb-md-0">
+            <div class="heading-39101 mb-4">
+              <span class="backdrop">Planner</span>
+              <span class="subtitle-39191">Need A Custom Route?</span>
+              <h3>Build Your Own Trip</h3>
             </div>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Animi quae expedita fugiat quo incidunt, possimus temporibus aperiam eum, quaerat sapiente.</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dignissimos debitis enim a pariatur molestiae.</p>
+            <p>Want to combine two destinations or adjust pacing for family travel? Save your favorite trips using the heart icon, open <strong>My Plan</strong> in the top bar, and send your shortlist straight to our specialists.</p>
+            <div class="d-flex flex-wrap" style="gap: 12px;">
+              <button type="button" class="btn btn-primary text-white js-open-plan-drawer">Open My Plan (<span class="js-plan-count">0</span>)</button>
+              <a href="contact.html" class="btn btn-outline-dark">Ask a Specialist</a>
+            </div>
           </div>
-          <div class="col-md-6" data-aos="fade-right">
-            <img src="images/traveler.jpg" alt="Image" class="img-fluid">
+          <div class="col-md-6 text-center" data-aos="fade-right">
+            <img src="images/traveler.jpg" alt="Traveler planning an expedition" class="img-fluid rounded">
           </div>
         </div>
       </div>
     </div>
-
-
-    
 
     <footer class="site-footer bg-light">
       <div class="container">
         <div class="row">
-          <div class="col-lg-3">
+          <div class="col-lg-3 mb-4 mb-lg-0">
             <h2 class="footer-heading mb-3">Instagram</h2>
             <div class="row">
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_1.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_1.jpg" data-fancybox="footer-insta" data-caption="Alpine morning trail"><img src="images/insta_1.jpg" alt="Alpine morning trail" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_2.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_2.jpg" data-fancybox="footer-insta" data-caption="Coastal cliffside lookout"><img src="images/insta_2.jpg" alt="Coastal cliffside lookout" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_3.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_3.jpg" data-fancybox="footer-insta" data-caption="Ridge sunrise hike"><img src="images/insta_3.jpg" alt="Ridge sunrise hike" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_4.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_4.jpg" data-fancybox="footer-insta" data-caption="Canyon sunset camp"><img src="images/insta_4.jpg" alt="Canyon sunset camp" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_5.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_5.jpg" data-fancybox="footer-insta" data-caption="Andaman turquoise cove"><img src="images/insta_5.jpg" alt="Andaman turquoise cove" class="img-fluid"></a>
               </div>
               <div class="col-4 gal_col">
-                <a href="#"><img src="images/insta_6.jpg" alt="Image" class="img-fluid"></a>
+                <a href="images/insta_6.jpg" data-fancybox="footer-insta" data-caption="Forest mist canopy"><img src="images/insta_6.jpg" alt="Forest mist canopy" class="img-fluid"></a>
               </div>
             </div>
           </div>
           <div class="col-lg-8 ml-auto">
             <div class="row">
-              <div class="col-lg-6 ml-auto">
+              <div class="col-lg-6 ml-auto mb-4 mb-lg-0">
                 <h2 class="footer-heading mb-4">Quick Links</h2>
                 <ul class="list-unstyled">
-                  <li><a href="#">About Us</a></li>
-                  <li><a href="#">Testimonials</a></li>
-                  <li><a href="#">Terms of Service</a></li>
-                  <li><a href="#">Privacy</a></li>
-                  <li><a href="#">Contact Us</a></li>
+                  <li><a href="about.html">About Us</a></li>
+                  <li><a href="trips.html">Destinations</a></li>
+                  <li><a href="index.html#testimonials">Testimonials</a></li>
+                  <li><a href="#terms" class="js-open-legal" data-legal="terms">Terms of Service</a></li>
+                  <li><a href="#privacy" class="js-open-legal" data-legal="privacy">Privacy Policy</a></li>
+                  <li><a href="contact.html">Contact Us</a></li>
                 </ul>
               </div>
               <div class="col-lg-6">
                 <h2 class="footer-heading mb-4">Newsletter</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nesciunt odio iure animi ullam quam, deleniti rem!</p>
-                <form action="#" class="d-flex" class="subscribe">
-                  <input type="text" class="form-control mr-3" placeholder="Email">
-                  <input type="submit" value="Send" class="btn btn-primary">
+                <p>Get seasonal trail openings, new campervan routes, and small-group departure alerts twice a month.</p>
+                <form class="d-flex subscribe js-newsletter-form" novalidate>
+                  <input type="email" class="form-control mr-3" placeholder="Email address" required>
+                  <input type="submit" value="Send" class="btn btn-primary text-white">
                 </form>
               </div>
-              
+
             </div>
           </div>
         </div>
@@ -258,9 +229,7 @@
           <div class="col-md-12">
             <div class="border-top pt-5">
               <p>
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-            Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart text-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" >Colorlib</a>
-            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            Copyright &copy;<script>document.write(new Date().getFullYear());</script> Trips Planner. All rights reserved | Template base by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a>
             </p>
             </div>
           </div>
@@ -287,8 +256,9 @@
     <script src="js/aos.js"></script>
 
     <script src="js/main.js"></script>
+    <script src="js/trip-data.js"></script>
+    <script src="js/trip-planner.js"></script>
 
   </body>
 
 </html>
-
